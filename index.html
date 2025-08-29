@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Polygamy Relationships Analysis</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #1e3c72, #2a5298);
+            color: white;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            text-align: center;
+            padding: 40px 0;
+            position: relative;
+        }
+
+        h1 {
+            font-size: 3em;
+            margin-bottom: 10px;
+            text-shadow: 0 0 20px rgba(255, 255, 255, 0.5);
+        }
+
+        .subtitle {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+
+        .clickable-text {
+            cursor: pointer;
+            display: inline-block;
+            padding: 8px 16px;
+            margin: 5px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 25px;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .clickable-text:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: scale(1.05);
+        }
+
+        .section {
+            margin: 50px 0;
+            padding: 30px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+        }
+
+        .image-container {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin: 30px 0;
+        }
+
+        .animated-image {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            object-fit: cover;
+            animation: glow 2s infinite alternate, hueRotate 4s infinite linear;
+            box-shadow: 0 0 30px rgba(255, 215, 0, 0.7);
+            transition: transform 0.3s ease;
+        }
+
+        .animated-image:hover {
+            transform: scale(1.1);
+        }
+
+        @keyframes glow {
+            0% { filter: brightness(1) saturate(1); }
+            100% { filter: brightness(1.3) saturate(1.5) drop-shadow(0 0 20px gold); }
+        }
+
+        @keyframes hueRotate {
+            0% { filter: hue-rotate(0deg); }
+            100% { filter: hue-rotate(360deg); }
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 30px 0;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        th, td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        th {
+            background: rgba(255, 255, 255, 0.1);
+            font-weight: bold;
+        }
+
+        tr:hover {
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .positive {
+            color: #4ade80;
+        }
+
+        .negative {
+            color: #f87171;
+        }
+
+        .calculation {
+            background: rgba(0, 0, 0, 0.4);
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+
+        .speech-icon {
+            display: inline-block;
+            margin-left: 10px;
+            vertical-align: middle;
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px;
+            opacity: 0.7;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Polygamy Relationship Dynamics</h1>
+            <p class="subtitle">Interactive Analysis of Modern Relationship Models</p>
+            
+            <div style="margin-top: 30px;">
+                <span class="clickable-text" onclick="speakText('Welcome to Polygamy Relationship Analysis')">Polygamy</span>
+                <span class="clickable-text" onclick="speakText('Understanding modern relationship structures')">Relationships</span>
+                <span class="clickable-text" onclick="speakText('Comparing different partnership models')">Analysis</span>
+                <span class="clickable-text" onclick="speakText('Time management in multiple partnerships')">Time Allocation</span>
+            </div>
+        </header>
+
+        <div class="section">
+            <h2>Relationship Model Comparison</h2>
+            <table id="relationshipTable">
+                <thead>
+                    <tr>
+                        <th>Model Type</th>
+                        <th>Description</th>
+                        <th>Status</th>
+                        <th>Action Required</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr onclick="speakText('Polygamy: Multiple concurrent marriages or partnerships')">
+                        <td><strong>Polygamy</strong></td>
+                        <td>Multiple concurrent marriages/partnerships</td>
+                        <td class="positive">Green Flag ✓</td>
+                        <td>Legal & consensual arrangements</td>
+                    </tr>
+                    <tr onclick="speakText('Concubinage: Historical practice of keeping mistresses alongside marriage')">
+                        <td><strong>Concubinage</strong></td>
+                        <td>Historical practice of secondary relationships</td>
+                        <td class="positive">Conditional ✓</td>
+                        <td>Requires mutual consent</td>
+                    </tr>
+                    <tr onclick="speakText('Adultery: Secretive extramarital affairs violating trust')">
+                        <td><strong>Adultery</strong></td>
+                        <td>Secretive extramarital relationships</td>
+                        <td class="negative">Red Flag ✗</td>
+                        <td>Move On Immediately</td>
+                    </tr>
+                    <tr onclick="speakText('Monogamy: Traditional one-partner relationship model')">
+                        <td><strong>Monogamy</strong></td>
+                        <td>Single partner exclusive relationship</td>
+                        <td class="positive">Personal Choice ✓</td>
+                        <td>Maintain commitment</td>
+                    </tr>
+                    <tr onclick="speakText('Bigamy: Illegal practice of marrying while already married')">
+                        <td><strong>Bigamy</strong></td>
+                        <td>Illegal simultaneous marriages</td>
+                        <td class="negative">Illegal ✗</td>
+                        <td>Avoid & report</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="section">
+            <h2>Time Management Calculator</h2>
+            <div class="calculation">
+                <h3>How to allocate time across multiple partners:</h3>
+                <p>Enter number of partners and see time allocation per day:</p>
+                
+                <input type="number" id="partnerCount" placeholder="Number of partners" value="100">
+                <button onclick="calculateTime()">Calculate Time</button>
+                
+                <div id="timeResult"></div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>Visual Representation</h2>
+            <div class="image-container">
+                <img src="https://picsum.photos/seed/polygamy1/200/200.jpg" alt="Polygamous Family" class="animated-image" onclick="speakText('Polygamous family structure showing multiple partners coexisting harmoniously')">
+                <img src="https://picsum.photos/seed/monogamy1/200/200.jpg" alt="Monogamous Couple" class="animated-image" onclick="speakText('Traditional monogamous couple enjoying quality time together')">
+                <img src="https://picsum.photos/seed/adultery1/200/200.jpg" alt="Adulterous Situation" class="animated-image" onclick="speakText('Warning: Adultery leads to broken trust and emotional damage')">
+                <img src="https://picsum.photos/seed/concubine1/200/200.jpg" alt="Concubine Relationship" class="animated-image" onclick="speakText('Historical concubinage arrangement requiring careful ethical consideration')">
+            </div>
+        </div>
+
+        <footer>
+            <p>&copy; 2023 Polygamy Relationship Analysis | Click any element to hear AI voice explanation</p>
+        </footer>
+    </div>
+
+    <script>
+        // Text-to-Speech Functionality
+        function speakText(text) {
+            if ('speechSynthesis' in window) {
+                const utterance = new SpeechSynthesisUtterance(text);
+                utterance.rate = 0.9;
+                utterance.pitch = 1;
+                utterance.volume = 0.8;
+                speechSynthesis.speak(utterance);
+            } else {
+                alert("Sorry, your browser doesn't support text-to-speech.");
+            }
+        }
+
+        // Time Calculation Function
+        function calculateTime() {
+            const partnerCount = parseInt(document.getElementById('partnerCount').value) || 0;
+            const totalMinutesPerDay = 24 * 60; // 1440 minutes
+            
+            if (partnerCount <= 0) {
+                document.getElementById('timeResult').innerHTML = '<p>Please enter a valid number of partners.</p>';
+                return;
+            }
+            
+            const minutesPerPartner = totalMinutesPerDay / partnerCount;
+            const hours = Math.floor(minutesPerPartner / 60);
+            const minutes = Math.round(minutesPerPartner % 60);
+            
+            document.getElementById('timeResult').innerHTML = `
+                <h4>Time Allocation Results:</h4>
+                <p>${totalMinutesPerDay} total minutes ÷ ${partnerCount} partners = ${minutesPerPartner.toFixed(2)} minutes per partner</p>
+                <p>This equals approximately ${hours} hours and ${minutes} minutes per partner daily.</p>
+            `;
+            
+            speakText(`With ${partnerCount} partners, you would have approximately ${minutesPerPartner.toFixed(2)} minutes per partner per day, which is about ${hours} hours and ${minutes} minutes.`);
+        }
+
+        // Initialize with welcome message
+        window.addEventListener('load', () => {
+            setTimeout(() => speakText('Welcome to the Polygamy Relationship Analysis tool. Click on any text or image to hear AI voice explanations.'), 1000);
+        });
+    </script>
+</body>
+</html>
